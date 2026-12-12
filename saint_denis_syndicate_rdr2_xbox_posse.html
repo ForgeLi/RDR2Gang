@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Saint Denis Syndicate | RDR2 Xbox Posse</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Western & Xbox Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#08090b',
+                        obsidian: '#0e1014',
+                        charcoal: '#15181e',
+                        amberlantern: '#d49b4b',
+                        goldglow: '#f5b960',
+                        parchment: '#e8dcc4',
+                        parchmentdark: '#cbb894',
+                        crimsonoutlaw: '#8b2626',
+                        xboxgreen: '#107c10'
+                    },
+                    fontFamily: {
+                        western: ['Cinzel', 'serif'],
+                        editorial: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-midnight text-parchment font-sans antialiased selection:bg-amberlantern selection:text-midnight overflow-x-hidden">
+
+    <!-- Top Notification Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Vintage Brass-Bordered Navbar -->
+    <nav class="sticky top-0 z-40 bg-midnight/95 backdrop-blur-md border-b border-amberlantern/30 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand / Gang Crest -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border border-amberlantern/70 bg-obsidian flex items-center justify-center shadow-[0_0_15px_rgba(212,155,75,0.25)] group-hover:shadow-[0_0_22px_rgba(245,185,96,0.5)] transition-all">
+                        <i class="fa-solid fa-hat-cowboy text-amberlantern text-lg"></i>
+                    </div>
+                    <div>
+                        <span id="nav-gang-name" class="font-western font-bold text-sm sm:text-lg tracking-widest text-parchment group-hover:text-goldglow transition-colors block leading-tight">THE SAINT DENIS SYNDICATE</span>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-amberlantern/80 flex items-center gap-1.5">
+                            <i class="fa-brands fa-xbox text-emerald-500"></i> Red Dead Online
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#creed" class="font-western text-xs tracking-[0.2em] uppercase text-parchment/80 hover:text-goldglow transition-colors">The Creed</a>
+                    <a href="#roster" class="font-western text-xs tracking-[0.2em] uppercase text-parchment/80 hover:text-goldglow transition-colors">Roster &amp; Ranks</a>
+                    <a href="#territory" class="font-western text-xs tracking-[0.2em] uppercase text-parchment/80 hover:text-goldglow transition-colors">Territory &amp; Heists</a>
+                    <a href="#ledger" class="font-western text-xs tracking-[0.2em] uppercase text-parchment/80 hover:text-goldglow transition-colors">Recruitment Ledger</a>
+                </div>
+
+                <!-- Customize & Mobile Menu Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openCustomizeModal()" title="Customize Gang Info" class="px-3 py-2 rounded-lg border border-amberlantern/40 bg-charcoal/80 hover:bg-amberlantern/20 text-amberlantern text-xs font-western tracking-wider transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span class="hidden sm:inline">Edit Gang</span>
+                    </button>
+                    <a href="#ledger" class="hidden sm:inline-flex px-4 py-2 rounded-lg bg-gradient-to-r from-amberlantern to-goldglow text-midnight font-western font-bold text-xs tracking-widest uppercase shadow-[0_0_20px_rgba(212,155,75,0.3)] hover:brightness-110 transition-all">
+                        Enlist
+                    </a>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg border border-amberlantern/30 text-parchment hover:text-goldglow">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-amberlantern/30 px-4 pt-2 pb-5 space-y-2">
+            <a href="#creed" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-western text-xs tracking-widest uppercase text-parchment hover:bg-charcoal">The Creed</a>
+            <a href="#roster" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-western text-xs tracking-widest uppercase text-parchment hover:bg-charcoal">Roster &amp; Ranks</a>
+            <a href="#territory" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-western text-xs tracking-widest uppercase text-parchment hover:bg-charcoal">Territory &amp; Heists</a>
+            <a href="#ledger" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-lg font-western text-xs tracking-widest uppercase text-amberlantern bg-charcoal/60">Recruitment Ledger</a>
+        </div>
+    </nav>
+
+    <!-- Atmospheric Hero Section: Inspired by Bronte Mansion at Night -->
+    <header id="top" class="relative min-h-[88vh] flex flex-col justify-between overflow-hidden border-b border-amberlantern/25">
+        <!-- Nocturnal Sky & Snow Ground Radial Ambient Layers -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_62%,rgba(212,155,75,0.22)_0%,rgba(14,16,20,0.85)_52%,rgba(8,9,11,1)_100%)] pointer-events-none"></div>
+        <!-- Subtle Snowflakes Canvas -->
+        <canvas id="snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+        <!-- Hero Main Copy -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-8 text-center flex-1 flex flex-col items-center justify-center">
+            <!-- Xbox Platform Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian/90 border border-amberlantern/40 shadow-[0_0_25px_rgba(212,155,75,0.18)] mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <i class="fa-brands fa-xbox text-emerald-400 text-sm"></i>
+                <span class="font-western text-[11px] sm:text-xs tracking-[0.25em] uppercase text-parchment/90">Xbox One &bull; Xbox Series X|S</span>
+            </div>
+
+            <!-- Main Gang Title -->
+            <h1 id="hero-gang-name" class="font-western font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wider uppercase text-parchment drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] leading-tight">
+                THE SAINT DENIS SYNDICATE
+            </h1>
+
+            <!-- Ornate Divider -->
+            <div class="flex items-center justify-center gap-4 my-5 w-full max-w-md">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent to-amberlantern/70"></div>
+                <i class="fa-solid fa-crown text-amberlantern text-sm"></i>
+                <div class="h-px flex-1 bg-gradient-to-l from-transparent to-amberlantern/70"></div>
+            </div>
+
+            <!-- Gang Motto -->
+            <p id="hero-motto" class="font-editorial italic text-xl sm:text-2xl md:text-3xl text-goldglow/95 max-w-2xl leading-relaxed drop-shadow">
+                &ldquo;By lantern light we rule the boulevard; in shadow we collect what is owed.&rdquo;
+            </p>
+
+            <!-- Leader & Club Metadata -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-parchment/80">
+                <span class="flex items-center gap-2 bg-obsidian/80 px-3.5 py-1.5 rounded-lg border border-amberlantern/20">
+                    <i class="fa-solid fa-star text-amberlantern"></i>
+                    Don / Leader: <strong id="hero-leader-gt" class="text-parchment font-semibold tracking-wide">Monster baby736</strong>
+                </span>
+                <span class="flex items-center gap-2 bg-obsidian/80 px-3.5 py-1.5 rounded-lg border border-amberlantern/20">
+                    <i class="fa-solid fa-location-dot text-crimsonoutlaw"></i>
+                    Stronghold: <strong class="text-parchment font-semibold">Saint Denis, Lemoyne</strong>
+                </span>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <a href="#ledger" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-b from-goldglow to-amberlantern text-midnight font-western font-bold text-sm tracking-[0.2em] uppercase shadow-[0_0_30px_rgba(212,155,75,0.45)] hover:shadow-[0_0_40px_rgba(245,185,96,0.7)] transition-all text-center">
+                    Join The Posse
+                </a>
+                <a href="#roster" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-obsidian/85 hover:bg-charcoal text-parchment border border-amberlantern/50 font-western font-semibold text-sm tracking-[0.2em] uppercase transition-all text-center">
+                    Inspect Roster
+                </a>
+            </div>
+        </div>
+
+        <!-- Architectural Silhouette & Glowing Warm Lantern Scene (Evoking Bronte Mansion in Snow) -->
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-2 sm:px-6 pt-4 select-none pointer-events-none">
+            <svg viewBox="0 0 1200 280" class="w-full h-auto drop-shadow-[0_-10px_35px_rgba(212,155,75,0.2)]" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="lanternGlowLeft" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffdf9e" stop-opacity="0.95"/>
+                        <stop offset="30%" stop-color="#d49b4b" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#d49b4b" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="lanternGlowRight" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffdf9e" stop-opacity="0.95"/>
+                        <stop offset="30%" stop-color="#d49b4b" stop-opacity="0.45"/>
+                        <stop offset="100%" stop-color="#d49b4b" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="porticoGlow" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="#f5b960" stop-opacity="0.7"/>
+                        <stop offset="55%" stop-color="#8c581c" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#08090b" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="snowGround" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#2c261d"/>
+                        <stop offset="45%" stop-color="#17191f"/>
+                        <stop offset="100%" stop-color="#08090b"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Central Portico Warm Amber Wash -->
+                <ellipse cx="600" cy="145" rx="260" ry="110" fill="url(#porticoGlow)"/>
+
+                <!-- Mansion Main Facade Silhouette -->
+                <rect x="210" y="75" width="780" height="155" fill="#0d0e12" stroke="#292118" stroke-width="1.5"/>
+                <!-- Upper Roofline & Pediment -->
+                <polygon points="190,75 600,25 1010,75" fill="#0a0b0e" stroke="#2e2419" stroke-width="1.5"/>
+                <rect x="520" y="18" width="160" height="22" rx="3" fill="#0d0e12" stroke="#3a2c1d" stroke-width="1.5"/>
+                <!-- Chimneys -->
+                <rect x="275" y="34" width="26" height="42" fill="#090a0d"/>
+                <rect x="899" y="34" width="26" height="42" fill="#090a0d"/>
+
+                <!-- Second Floor Balcony Railings -->
+                <rect x="220" y="132" width="760" height="8" fill="#171411"/>
+                <!-- Curved Center Balcony -->
+                <path d="M 480 136 Q 600 156 720 136 L 720 116 Q 600 134 480 116 Z" fill="#1b1611" stroke="#6d4c26" stroke-width="1.5"/>
+
+                <!-- Lit Mansion Windows (Left & Right Wings) -->
+                <rect x="265" y="160" width="28" height="48" rx="2" fill="#3a2713" stroke="#5e4120" stroke-width="1"/>
+                <rect x="315" y="160" width="28" height="48" rx="2" fill="#23190f" stroke="#473219" stroke-width="1"/>
+                <rect x="857" y="160" width="28" height="48" rx="2" fill="#6b481f" stroke="#a67437" stroke-width="1"/>
+                <rect x="907" y="160" width="28" height="48" rx="2" fill="#8c5e27" stroke="#c88e44" stroke-width="1"/>
+
+                <!-- Grand Entrance Columns & Steps -->
+                <rect x="505" y="140" width="10" height="84" fill="#2a2117"/>
+                <rect x="530" y="140" width="10" height="84" fill="#2a2117"/>
+                <rect x="660" y="140" width="10" height="84" fill="#2a2117"/>
+                <rect x="685" y="140" width="10" height="84" fill="#2a2117"/>
+                <!-- Entrance Double Doors -->
+                <rect x="572" y="158" width="56" height="66" fill="#4f3518" stroke="#9e6d34" stroke-width="1.5"/>
+                <!-- Grand Curved Steps -->
+                <ellipse cx="600" cy="228" rx="125" ry="12" fill="#382b1d" stroke="#7d582b" stroke-width="1"/>
+                <ellipse cx="600" cy="234" rx="142" ry="14" fill="#271f16" stroke="#5c4121" stroke-width="1"/>
+
+                <!-- Snow-Dusted Foreground & Walkway -->
+                <rect x="0" y="236" width="1200" height="44" fill="url(#snowGround)"/>
+                <polygon points="510,236 690,236 760,280 440,280" fill="#1e2026" opacity="0.85"/>
+
+                <!-- Left & Right Street Lantern Ambient Halos -->
+                <circle cx="385" cy="182" r="95" fill="url(#lanternGlowLeft)"/>
+                <circle cx="815" cy="182" r="95" fill="url(#lanternGlowRight)"/>
+
+                <!-- Left Street Lamp Post -->
+                <rect x="383" y="185" width="4" height="54" fill="#12100e"/>
+                <polygon points="378,185 392,185 389,173 381,173" fill="#fff0c2"/>
+                <!-- Right Street Lamp Post -->
+                <rect x="813" y="185" width="4" height="54" fill="#12100e"/>
+                <polygon points="808,185 822,185 819,173 811,173" fill="#fff0c2"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Section 1: The Creed / About Us -->
+    <section id="creed" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left Lore Column -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 text-amberlantern font-western text-xs tracking-[0.25em] uppercase">
+                    <span class="w-8 h-px bg-amberlantern"></span>
+                    <span>Article I &bull; The Code</span>
+                </div>
+                <h2 class="font-western text-3xl sm:text-4xl font-bold text-parchment tracking-wide">
+                    From the Cobblestones of Saint Denis to the Grizzlies
+                </h2>
+                <p id="creed-body" class="font-editorial text-xl sm:text-2xl text-parchment/90 leading-relaxed">
+                    We are a tight-knit Xbox brotherhood built for outlaws who value loyalty over chaos. Whether we are running high-stakes Trader wagons across Lemoyne, distilling top-shelf Moonshine under lantern light, or defending our turf in Saint Denis, no rider ever rides alone.
+                </p>
+                <p class="text-sm sm:text-base text-parchment/70 leading-relaxed">
+                    No toxic griefing of low-level travelers, no abandoning posse members mid-gunfight, and always splitting the take fairly. Bring your repeater, your best coat, and a working Xbox headset.
+                </p>
+
+                <!-- Three Pillars -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="p-4 rounded-xl bg-obsidian border border-amberlantern/25 shadow-lg">
+                        <i class="fa-solid fa-handshake-angle text-amberlantern text-xl mb-2"></i>
+                        <h3 class="font-western text-sm font-bold text-parchment uppercase tracking-wider">Iron Loyalty</h3>
+                        <p class="text-xs text-parchment/65 mt-1">One shot fired at a member brings the entire posse down on the attacker.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-amberlantern/25 shadow-lg">
+                        <i class="fa-solid fa-sack-dollar text-goldglow text-xl mb-2"></i>
+                        <h3 class="font-western text-sm font-bold text-parchment uppercase tracking-wider">Heavy Payouts</h3>
+                        <p class="text-xs text-parchment/65 mt-1">Back-to-back Distant Trader deliveries &amp; 5-Star Legendary Bounties.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-amberlantern/25 shadow-lg">
+                        <i class="fa-brands fa-xbox text-emerald-500 text-xl mb-2"></i>
+                        <h3 class="font-western text-sm font-bold text-parchment uppercase tracking-wider">Xbox Active</h3>
+                        <p class="text-xs text-parchment/65 mt-1">Organized Xbox Party chats, Looking-For-Group alerts, and weekly trail rides.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Syndicate Ledger Stats Card -->
+            <div class="lg:col-span-5">
+                <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-charcoal to-obsidian border border-amberlantern/40 shadow-[0_15px_50px_rgba(0,0,0,0.85)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amberlantern/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="flex items-center justify-between border-b border-amberlantern/25 pb-4 mb-6">
+                        <div>
+                            <span class="text-[11px] font-western uppercase tracking-[0.2em] text-amberlantern">Syndicate Dossier</span>
+                            <h3 class="font-western text-xl font-bold text-parchment">Posse Standing</h3>
+                        </div>
+                        <i class="fa-solid fa-shield-halved text-amberlantern text-2xl"></i>
+                    </div>
+
+                    <dl class="space-y-4 text-sm">
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <dt class="text-parchment/70">Platform</dt>
+                            <dd class="font-semibold text-parchment flex items-center gap-1.5">
+                                <i class="fa-brands fa-xbox text-emerald-500"></i> Xbox One / Series X|S
+                            </dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <dt class="text-parchment/70">Active Guns</dt>
+                            <dd id="stat-member-count" class="font-western font-bold text-goldglow text-base">1 Sworn Member</dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <dt class="text-parchment/70">Primary Camp</dt>
+                            <dd class="font-semibold text-parchment">Bayou Nwa / Great Plains</dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <dt class="text-parchment/70">Moonshine Shack</dt>
+                            <dd class="font-semibold text-parchment">Bayou Nwa (Berry Cobbler)</dd>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <dt class="text-parchment/70">Recruitment Status</dt>
+                            <dd class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/90 text-emerald-400 border border-emerald-500/40">
+                                Open for Enlistment
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <div class="mt-6 pt-5 border-t border-amberlantern/25 flex items-center justify-between gap-3">
+                        <div class="text-xs text-parchment/60">
+                            Xbox Club / Discord: <span id="dossier-club-tag" class="text-parchment font-medium">SaintDenisSyndicate</span>
+                        </div>
+                        <button onclick="copyClubTag()" class="px-3 py-1.5 rounded-lg bg-amberlantern/15 hover:bg-amberlantern/30 border border-amberlantern/40 text-amberlantern text-xs font-western tracking-wider transition-all">
+                            <i class="fa-regular fa-copy mr-1"></i> Copy Tag
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Posse Roster & Ranks -->
+    <section id="roster" class="py-16 sm:py-24 bg-obsidian/70 border-y border-amberlantern/20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-amberlantern font-western text-xs tracking-[0.25em] uppercase mb-2">
+                        <span class="w-8 h-px bg-amberlantern"></span>
+                        <span>Article II &bull; Sworn Guns</span>
+                    </div>
+                    <h2 class="font-western text-3xl sm:text-4xl font-bold text-parchment">Posse Roster &amp; Hierarchy</h2>
+                </div>
+
+                <!-- Filter Tabs & Add Member Trigger -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterRoster('All')" data-filter="All" class="roster-filter-btn active px-3.5 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-amberlantern text-midnight font-bold transition-all">All</button>
+                    <button onclick="filterRoster('Leadership')" data-filter="Leadership" class="roster-filter-btn px-3.5 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-charcoal text-parchment/80 border border-amberlantern/25 hover:border-amberlantern/60 transition-all">Leadership</button>
+                    <button onclick="filterRoster('Enforcers')" data-filter="Enforcers" class="roster-filter-btn px-3.5 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-charcoal text-parchment/80 border border-amberlantern/25 hover:border-amberlantern/60 transition-all">Enforcers</button>
+                    <button onclick="filterRoster('Outriders')" data-filter="Outriders" class="roster-filter-btn px-3.5 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-charcoal text-parchment/80 border border-amberlantern/25 hover:border-amberlantern/60 transition-all">Outriders</button>
+                    <button onclick="openAddMemberModal()" class="ml-auto sm:ml-2 px-4 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-crimsonoutlaw/90 hover:bg-crimsonoutlaw text-parchment border border-red-400/30 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-plus"></i> Add Member
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Roster Grid -->
+            <div id="roster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Operations & Weekly Xbox Schedule -->
+    <section id="territory" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <div class="inline-flex items-center justify-center gap-2 text-amberlantern font-western text-xs tracking-[0.25em] uppercase mb-2">
+                <span class="w-6 h-px bg-amberlantern"></span>
+                <span>Article III &bull; Enterprises</span>
+                <span class="w-6 h-px bg-amberlantern"></span>
+            </div>
+            <h2 class="font-western text-3xl sm:text-4xl font-bold text-parchment">Territory &amp; Heist Operations</h2>
+            <p class="text-sm sm:text-base text-parchment/70 mt-3">
+                Every night on Xbox Live, the Syndicate rotates high-yield frontier roles and defends Saint Denis from rival posses.
+            </p>
+        </div>
+
+        <!-- 4 Core RDO Operations Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+            <div class="p-6 rounded-2xl bg-obsidian border border-amberlantern/25 hover:border-amberlantern/60 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-charcoal border border-amberlantern/30 flex items-center justify-center text-amberlantern text-xl mb-4 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-horse-head"></i>
+                </div>
+                <h3 class="font-western text-lg font-bold text-parchment">Distant Trader Runs</h3>
+                <p class="text-xs text-amberlantern uppercase tracking-wider mt-1 mb-3">$625 Leader / $312 Posse</p>
+                <p class="text-sm text-parchment/70 leading-relaxed">Full 100-good wagon convoys with outrider sniper escorts from Gaptooth Ridge to Saint Denis.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian border border-amberlantern/25 hover:border-amberlantern/60 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-charcoal border border-amberlantern/30 flex items-center justify-center text-goldglow text-xl mb-4 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-wine-bottle"></i>
+                </div>
+                <h3 class="font-western text-lg font-bold text-parchment">Moonshine Bootlegging</h3>
+                <p class="text-xs text-amberlantern uppercase tracking-wider mt-1 mb-3">3-Star Strong Recipes</p>
+                <p class="text-sm text-parchment/70 leading-relaxed">Clearing Revenue Agent roadblocks and hosting live band sessions in our Bayou Nwa speakeasy.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian border border-amberlantern/25 hover:border-amberlantern/60 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-charcoal border border-amberlantern/30 flex items-center justify-center text-crimsonoutlaw text-xl mb-4 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </div>
+                <h3 class="font-western text-lg font-bold text-parchment">Legendary Bounties</h3>
+                <p class="text-xs text-amberlantern uppercase tracking-wider mt-1 mb-3">5-Star Gold Farming</p>
+                <p class="text-sm text-parchment/70 leading-relaxed">Coordinated captures of Etta Doyle, Red Ben Clempson, and Tobin Winfield for maximum Gold bars.</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-obsidian border border-amberlantern/25 hover:border-amberlantern/60 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-charcoal border border-amberlantern/30 flex items-center justify-center text-parchment text-xl mb-4 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-skull"></i>
+                </div>
+                <h3 class="font-western text-lg font-bold text-parchment">Saint Denis Turf Defense</h3>
+                <p class="text-xs text-amberlantern uppercase tracking-wider mt-1 mb-3">Free Roam &amp; Showdowns</p>
+                <p class="text-sm text-parchment/70 leading-relaxed">Holding the alleys, rooftops, and Bronte courtyard against hostile Xbox posses.</p>
+            </div>
+        </div>
+
+        <!-- Weekly Xbox Session Schedule -->
+        <div class="rounded-2xl bg-charcoal/80 border border-amberlantern/35 p-6 sm:p-8 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amberlantern/20 pb-5 mb-6">
+                <div>
+                    <h3 class="font-western text-xl sm:text-2xl font-bold text-parchment flex items-center gap-2.5">
+                        <i class="fa-regular fa-clock text-amberlantern"></i> Weekly Xbox Session Schedule
+                    </h3>
+                    <p class="text-xs sm:text-sm text-parchment/65 mt-1">Invites go out via Xbox Live Party 15 minutes prior to ride-out.</p>
+                </div>
+                <!-- Timezone Toggle -->
+                <div class="inline-flex rounded-lg bg-obsidian p-1 border border-amberlantern/30 self-start">
+                    <button id="tz-est" onclick="setTimezone('EST')" class="px-3.5 py-1.5 rounded-md text-xs font-western font-bold bg-amberlantern text-midnight transition-all">EST</button>
+                    <button id="tz-pst" onclick="setTimezone('PST')" class="px-3.5 py-1.5 rounded-md text-xs font-western font-bold text-parchment/75 hover:text-parchment transition-all">PST</button>
+                </div>
+            </div>
+
+            <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Recruitment Ledger (Join Form & Recent Applicants) -->
+    <section id="ledger" class="py-16 sm:py-24 bg-obsidian/85 border-t border-amberlantern/25 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center justify-center gap-2 text-amberlantern font-western text-xs tracking-[0.25em] uppercase mb-2">
+                    <span class="w-6 h-px bg-amberlantern"></span>
+                    <span>Article IV &bull; Sign Your Name</span>
+                    <span class="w-6 h-px bg-amberlantern"></span>
+                </div>
+                <h2 class="font-western text-3xl sm:text-4xl font-bold text-parchment">The Recruitment Ledger</h2>
+                <p class="text-sm sm:text-base text-parchment/70 mt-2">
+                    Inscribe your Xbox Gamertag and preferred specialty below. Our officers review the ledger nightly before sending posse invites.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Parchment Application Form -->
+                <div class="lg:col-span-7 rounded-2xl bg-parchment text-midnight p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-4 border-amberlantern/70 relative">
+                    <div class="border-b-2 border-midnight/20 pb-4 mb-6 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-western uppercase tracking-[0.2em] text-crimsonoutlaw font-bold">Saint Denis Registry &bull; 1899</span>
+                            <h3 class="font-western text-2xl font-black text-midnight">Outlaw Enlistment Oath</h3>
+                        </div>
+                        <i class="fa-solid fa-feather-pointed text-2xl text-midnight/75"></i>
+                    </div>
+
+                    <form id="recruitment-form" onsubmit="handleApplicationSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="app-gamertag" class="block font-western text-xs font-bold uppercase tracking-wider text-midnight/85 mb-1.5">
+                                Xbox Gamertag *
+                            </label>
+                            <input type="text" id="app-gamertag" required placeholder="e.g. MorganOutlaw99" class="w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-midnight/30 text-midnight placeholder-midnight/45 font-medium focus:outline-none focus:border-crimsonoutlaw">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="app-role" class="block font-western text-xs font-bold uppercase tracking-wider text-midnight/85 mb-1.5">
+                                    Primary Specialty
+                                </label>
+                                <select id="app-role" class="w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-midnight/30 text-midnight font-medium focus:outline-none focus:border-crimsonoutlaw">
+                                    <option value="Gunslinger / PvP">Gunslinger / PvP Escort</option>
+                                    <option value="Trader">Trader &amp; Wagon Guard</option>
+                                    <option value="Bounty Hunter">Legendary Bounty Hunter</option>
+                                    <option value="Moonshiner">Moonshiner &amp; Bootlegger</option>
+                                    <option value="Collector / Naturalist">Collector &amp; Scout</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="app-mic" class="block font-western text-xs font-bold uppercase tracking-wider text-midnight/85 mb-1.5">
+                                    Xbox Mic / Discord
+                                </label>
+                                <select id="app-mic" class="w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-midnight/30 text-midnight font-medium focus:outline-none focus:border-crimsonoutlaw">
+                                    <option value="Xbox Party Mic Ready">Xbox Party Mic Ready</option>
+                                    <option value="Mic + Discord">Mic + Discord Ready</option>
+                                    <option value="Listen Only / Quick Chat">Listen Only (No Mic)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="app-note" class="block font-western text-xs font-bold uppercase tracking-wider text-midnight/85 mb-1.5">
+                                Favorite Loadout or Note to the Don
+                            </label>
+                            <textarea id="app-note" rows="3" placeholder="Lancaster Repeater, dual Navy Revolvers, looking for a solid Xbox crew..." class="w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-midnight/30 text-midnight placeholder-midnight/45 font-medium focus:outline-none focus:border-crimsonoutlaw"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-midnight hover:bg-charcoal text-goldglow font-western font-bold text-sm tracking-[0.2em] uppercase shadow-xl transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-stamp"></i> Inscribe Name In Ledger
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Applicants Ledger Feed -->
+                <div class="lg:col-span-5 rounded-2xl bg-charcoal border border-amberlantern/35 p-6 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-amberlantern/20 pb-4 mb-4">
+                        <div>
+                            <span class="text-[11px] font-western uppercase tracking-[0.2em] text-amberlantern">Pending Review</span>
+                            <h3 class="font-western text-lg font-bold text-parchment">Recent Enlistments</h3>
+                        </div>
+                        <span id="applicant-count-badge" class="px-2.5 py-1 rounded-md bg-amberlantern/15 border border-amberlantern/30 text-amberlantern text-xs font-bold">
+                            0 Logged
+                        </span>
+                    </div>
+
+                    <div id="applicants-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-midnight border-t border-amberlantern/25 py-10 px-4 sm:px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <div class="flex items-center justify-center gap-2 text-amberlantern">
+                <i class="fa-solid fa-hat-cowboy"></i>
+                <span id="footer-gang-name" class="font-western font-bold tracking-widest uppercase text-sm">THE SAINT DENIS SYNDICATE</span>
+            </div>
+            <p class="text-xs text-parchment/55">
+                Independent Red Dead Online Xbox Posse Community. Not affiliated with Rockstar Games or Take-Two Interactive.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal 1: Customize Gang Info -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberlantern/50 p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-amberlantern/20 pb-3 mb-4">
+                <h3 class="font-western text-lg font-bold text-parchment flex items-center gap-2">
+                    <i class="fa-solid fa-feather-pointed text-amberlantern"></i> Customize Gang Details
+                </h3>
+                <button onclick="closeCustomizeModal()" class="text-parchment/60 hover:text-parchment p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="saveGangSettings(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Gang / Posse Name</label>
+                    <input type="text" id="edit-gang-name" required class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none focus:border-goldglow">
+                </div>
+                <div>
+                    <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Leader Xbox Gamertag</label>
+                    <input type="text" id="edit-leader-gt" required class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none focus:border-goldglow">
+                </div>
+                <div>
+                    <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Xbox Club / Discord Tag</label>
+                    <input type="text" id="edit-club-tag" required class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none focus:border-goldglow">
+                </div>
+                <div>
+                    <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Posse Motto</label>
+                    <textarea id="edit-motto" rows="2" required class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none focus:border-goldglow"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2 rounded-lg bg-obsidian text-parchment/75 text-xs font-western uppercase">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-amberlantern text-midnight font-western font-bold text-xs uppercase tracking-wider">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Add Roster Member -->
+    <div id="add-member-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-charcoal border border-amberlantern/50 p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-amberlantern/20 pb-3 mb-4">
+                <h3 class="font-western text-lg font-bold text-parchment flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-amberlantern"></i> Induct Posse Member
+                </h3>
+                <button onclick="closeAddMemberModal()" class="text-parchment/60 hover:text-parchment p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddMember(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Xbox Gamertag</label>
+                    <input type="text" id="new-member-gt" required placeholder="e.g. DutchVanDer99" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none focus:border-goldglow">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Division</label>
+                        <select id="new-member-category" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none">
+                            <option value="Leadership">Leadership</option>
+                            <option value="Enforcers">Enforcers</option>
+                            <option value="Outriders">Outriders</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Rank Title</label>
+                        <input type="text" id="new-member-title" required placeholder="e.g. Lieutenant" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-western uppercase tracking-wider text-amberlantern mb-1">Signature Weapon</label>
+                    <input type="text" id="new-member-weapon" required placeholder="e.g. Carcano Rifle & Navy Revolvers" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-amberlantern/30 text-parchment focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddMemberModal()" class="px-4 py-2 rounded-lg bg-obsidian text-parchment/75 text-xs font-western uppercase">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-amberlantern text-midnight font-western font-bold text-xs uppercase tracking-wider">Add to Roster</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Default Gang Configuration stored in localStorage
+        const DEFAULT_GANG = {
+            name: 'THE SAINT DENIS SYNDICATE',
+            leader: 'Monster baby736',
+            clubTag: 'SaintDenisSyndicate',
+            motto: '"By lantern light we rule the boulevard; in shadow we collect what is owed."'
+        };
+
+        // Default Roster Members: Only the leader Monster baby736
+        const DEFAULT_ROSTER = [
+            {
+                id: 1,
+                gamertag: 'Monster baby736',
+                category: 'Leadership',
+                title: 'Don / Posse Leader',
+                weapon: 'Dual Engraved Mauser Pistols',
+                online: true
+            }
+        ];
+
+        // Default Pending Enlistments: Empty by default
+        const DEFAULT_APPLICANTS = [];
+
+        // Legacy placeholder names to purge if present in localStorage
+        const LEGACY_SAMPLE_MEMBERS = [
+            'BellamyRose_XB',
+            'IronCladGrimes',
+            'BayouGator77',
+            'CreekWalker_98',
+            'NightmareNola',
+            'Silas Vance',
+            'Clara Beaumont',
+            'DonVance_99'
+        ];
+
+        const LEGACY_SAMPLE_APPLICANTS = [
+            'ColterWolf_XB',
+            'ScarlettBelle04'
+        ];
+
+        // Weekly Session Schedule Data
+        const SCHEDULE_DATA = [
+            {
+                day: 'Monday & Wednesday',
+                est: '8:00 PM EST',
+                pst: '5:00 PM PST',
+                title: 'Distant Trader Convoys',
+                desc: 'Full 100-good wagon deliveries with outrider escort.'
+            },
+            {
+                day: 'Friday Night',
+                est: '9:30 PM EST',
+                pst: '6:30 PM PST',
+                title: 'Moonshine & Legendary Bounties',
+                desc: '3-star strong batches & 5-star bounty gold runs.'
+            },
+            {
+                day: 'Saturday Night',
+                est: '10:00 PM EST',
+                pst: '7:00 PM PST',
+                title: 'Saint Denis Turf Patrol',
+                desc: 'Posse wars, rooftop defense & free roam encounters.'
+            },
+            {
+                day: 'Sunday Evening',
+                est: '7:00 PM EST',
+                pst: '4:00 PM PST',
+                title: 'Trail Ride & Recruitment',
+                desc: 'Scenic frontier ride and inducting new Xbox riders.'
+            }
+        ];
+
+        // Application State
+        let gangInfo = loadGangInfo();
+        let rosterMembers = loadRoster();
+        let applicants = loadApplicants();
+        let currentFilter = 'All';
+        let currentTimezone = 'EST';
+
+        function loadGangInfo() {
+            try {
+                const saved = localStorage.getItem('rdr2_gang_info');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (!parsed.leader || parsed.leader === 'DonVance_99') {
+                        parsed.leader = 'Monster baby736';
+                        localStorage.setItem('rdr2_gang_info', JSON.stringify(parsed));
+                    }
+                    return { ...DEFAULT_GANG, ...parsed };
+                }
+            } catch (e) {}
+            return { ...DEFAULT_GANG };
+        }
+
+        function loadRoster() {
+            try {
+                const saved = localStorage.getItem('rdr2_gang_roster');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        // Purge any previously seeded sample users so only Monster baby736 and user-added members remain
+                        const cleaned = parsed
+                            .map(m => m.gamertag === 'DonVance_99' ? { ...m, gamertag: 'Monster baby736' } : m)
+                            .filter(m => !LEGACY_SAMPLE_MEMBERS.includes(m.gamertag));
+                        const finalRoster = cleaned.length > 0 ? cleaned : [...DEFAULT_ROSTER];
+                        localStorage.setItem('rdr2_gang_roster', JSON.stringify(finalRoster));
+                        return finalRoster;
+                    }
+                }
+            } catch (e) {}
+            return [...DEFAULT_ROSTER];
+        }
+
+        function loadApplicants() {
+            try {
+                const saved = localStorage.getItem('rdr2_gang_applicants');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        const cleaned = parsed.filter(a => !LEGACY_SAMPLE_APPLICANTS.includes(a.gamertag));
+                        localStorage.setItem('rdr2_gang_applicants', JSON.stringify(cleaned));
+                        return cleaned;
+                    }
+                }
+            } catch (e) {}
+            return [...DEFAULT_APPLICANTS];
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-3 rounded-xl bg-charcoal border border-amberlantern text-parchment text-xs font-western tracking-wider shadow-2xl flex items-center gap-2.5 transition-all duration-300';
+            toast.innerHTML = `<i class="fa-solid fa-lantern text-goldglow"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        function updateGangUI() {
+            const navName = document.getElementById('nav-gang-name');
+            const heroName = document.getElementById('hero-gang-name');
+            const footerName = document.getElementById('footer-gang-name');
+            const heroMotto = document.getElementById('hero-motto');
+            const heroLeader = document.getElementById('hero-leader-gt');
+            const clubTagEl = document.getElementById('dossier-club-tag');
+            const memberCountEl = document.getElementById('stat-member-count');
+
+            if (navName) navName.textContent = gangInfo.name;
+            if (heroName) heroName.textContent = gangInfo.name;
+            if (footerName) footerName.textContent = gangInfo.name;
+            if (heroMotto) heroMotto.textContent = gangInfo.motto;
+            if (heroLeader) heroLeader.textContent = gangInfo.leader;
+            if (clubTagEl) clubTagEl.textContent = gangInfo.clubTag;
+            if (memberCountEl) {
+                const count = rosterMembers.length;
+                memberCountEl.textContent = `${count} Sworn ${count === 1 ? 'Member' : 'Members'}`;
+            }
+        }
+
+        function copyClubTag() {
+            const tag = gangInfo.clubTag || 'SaintDenisSyndicate';
+            const tempInput = document.createElement('input');
+            tempInput.value = tag;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied "${tag}" to clipboard`);
+            } catch (err) {
+                showToast(`Club Tag: ${tag}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function getBadgeStyle(category) {
+            if (category === 'Leadership') return 'bg-amberlantern/20 text-goldglow border-amberlantern/50';
+            if (category === 'Enforcers') return 'bg-crimsonoutlaw/25 text-red-300 border-red-500/40';
+            return 'bg-emerald-950/70 text-emerald-300 border-emerald-500/35';
+        }
+
+        function renderRoster() {
+            const grid = document.getElementById('roster-grid');
+            if (!grid) return;
+
+            const filtered = currentFilter === 'All'
+                ? rosterMembers
+                : rosterMembers.filter(m => m.category === currentFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl bg-charcoal/60 border border-amberlantern/20 p-8 text-center">
+                        <i class="fa-solid fa-hat-cowboy text-amberlantern/60 text-2xl mb-2"></i>
+                        <p class="font-western text-sm text-parchment/80">No members in the ${escapeHtml(currentFilter)} division yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(member => `
+                <div class="rounded-2xl bg-charcoal/90 border border-amberlantern/25 hover:border-amberlantern/60 p-5 shadow-xl transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-western uppercase tracking-widest border ${getBadgeStyle(member.category)}">
+                                ${escapeHtml(member.category)}
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs ${member.online ? 'text-emerald-400' : 'text-parchment/45'}">
+                                <span class="w-2 h-2 rounded-full ${member.online ? 'bg-emerald-400 animate-pulse' : 'bg-parchment/30'}"></span>
+                                ${member.online ? 'Online' : 'Offline'}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 mt-2">
+                            <i class="fa-brands fa-xbox text-emerald-500 text-lg"></i>
+                            <h3 class="font-western text-lg font-bold text-parchment group-hover:text-goldglow transition-colors truncate">
+                                ${escapeHtml(member.gamertag)}
+                            </h3>
+                        </div>
+                        <p class="text-sm font-editorial italic text-goldglow/90 mt-0.5">${escapeHtml(member.title)}</p>
+                    </div>
+
+                    <div class="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs text-parchment/70">
+                        <span class="truncate" title="${escapeHtml(member.weapon)}">
+                            <i class="fa-solid fa-crosshairs text-amberlantern mr-1.5"></i>${escapeHtml(member.weapon)}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterRoster(category) {
+            currentFilter = category;
+            document.querySelectorAll('.roster-filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === category;
+                if (isSelected) {
+                    btn.className = 'roster-filter-btn active px-3.5 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-amberlantern text-midnight font-bold transition-all';
+                } else {
+                    btn.className = 'roster-filter-btn px-3.5 py-2 rounded-lg text-xs font-western uppercase tracking-wider bg-charcoal text-parchment/80 border border-amberlantern/25 hover:border-amberlantern/60 transition-all';
+                }
+            });
+            renderRoster();
+        }
+
+        function openAddMemberModal() {
+            const modal = document.getElementById('add-member-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAddMemberModal() {
+            const modal = document.getElementById('add-member-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleAddMember(event) {
+            event.preventDefault();
+            const gamertag = document.getElementById('new-member-gt').value.trim();
+            const category = document.getElementById('new-member-category').value;
+            const title = document.getElementById('new-member-title').value.trim();
+            const weapon = document.getElementById('new-member-weapon').value.trim();
+
+            if (!gamertag || !title || !weapon) return;
+
+            rosterMembers.push({
+                id: Date.now(),
+                gamertag,
+                category,
+                title,
+                weapon,
+                online: true
+            });
+
+            localStorage.setItem('rdr2_gang_roster', JSON.stringify(rosterMembers));
+            updateGangUI();
+            renderRoster();
+            closeAddMemberModal();
+            event.target.reset();
+            showToast(`${gamertag} inducted into the posse!`);
+        }
+
+        // Schedule Rendering & Timezone Toggle
+        function renderSchedule() {
+            const container = document.getElementById('schedule-list');
+            if (!container) return;
+
+            container.innerHTML = SCHEDULE_DATA.map(slot => `
+                <div class="p-4 rounded-xl bg-obsidian border border-amberlantern/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-amberlantern font-western uppercase tracking-wider mb-1">
+                            <span>${escapeHtml(slot.day)}</span>
+                        </div>
+                        <div class="text-base font-bold text-goldglow mb-2">
+                            ${escapeHtml(currentTimezone === 'EST' ? slot.est : slot.pst)}
+                        </div>
+                        <h4 class="font-western text-sm font-bold text-parchment">${escapeHtml(slot.title)}</h4>
+                        <p class="text-xs text-parchment/65 mt-1 leading-relaxed">${escapeHtml(slot.desc)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setTimezone(tz) {
+            currentTimezone = tz;
+            const estBtn = document.getElementById('tz-est');
+            const pstBtn = document.getElementById('tz-pst');
+            if (estBtn && pstBtn) {
+                if (tz === 'EST') {
+                    estBtn.className = 'px-3.5 py-1.5 rounded-md text-xs font-western font-bold bg-amberlantern text-midnight transition-all';
+                    pstBtn.className = 'px-3.5 py-1.5 rounded-md text-xs font-western font-bold text-parchment/75 hover:text-parchment transition-all';
+                } else {
+                    pstBtn.className = 'px-3.5 py-1.5 rounded-md text-xs font-western font-bold bg-amberlantern text-midnight transition-all';
+                    estBtn.className = 'px-3.5 py-1.5 rounded-md text-xs font-western font-bold text-parchment/75 hover:text-parchment transition-all';
+                }
+            }
+            renderSchedule();
+        }
+
+        function switchTimezone(tz) {
+            setTimezone(tz);
+        }
+
+        // Recruitment Ledger Rendering & Submission
+        function renderApplicants() {
+            const list = document.getElementById('applicants-list');
+            const badge = document.getElementById('applicant-count-badge');
+            if (badge) {
+                badge.textContent = `${applicants.length} Logged`;
+            }
+            if (!list) return;
+
+            if (applicants.length === 0) {
+                list.innerHTML = `
+                    <div class="p-6 rounded-xl bg-obsidian/80 border border-amberlantern/20 text-center space-y-2">
+                        <i class="fa-solid fa-scroll text-amberlantern/60 text-2xl"></i>
+                        <p class="font-editorial italic text-lg text-parchment/80">
+                            No enlistments recorded yet. Be the first rider to sign the ledger.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = applicants.map(app => `
+                <div class="p-4 rounded-xl bg-obsidian/90 border border-amberlantern/20 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-western font-bold text-sm text-parchment flex items-center gap-2">
+                            <i class="fa-brands fa-xbox text-emerald-500"></i> ${escapeHtml(app.gamertag)}
+                        </span>
+                        <span class="text-[11px] text-parchment/50">${escapeHtml(app.time || 'Just now')}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-[11px]">
+                        <span class="px-2 py-0.5 rounded bg-amberlantern/15 text-amberlantern border border-amberlantern/30">
+                            ${escapeHtml(app.role)}
+                        </span>
+                        <span class="px-2 py-0.5 rounded bg-white/5 text-parchment/75">
+                            ${escapeHtml(app.mic)}
+                        </span>
+                    </div>
+                    ${app.note ? `<p class="text-xs text-parchment/70 italic pt-1">&ldquo;${escapeHtml(app.note)}&rdquo;</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function handleApplicationSubmit(event) {
+            event.preventDefault();
+            const gamertag = document.getElementById('app-gamertag').value.trim();
+            const role = document.getElementById('app-role').value;
+            const mic = document.getElementById('app-mic').value;
+            const note = document.getElementById('app-note').value.trim();
+
+            if (!gamertag) return;
+
+            applicants.unshift({
+                gamertag,
+                role,
+                mic,
+                note,
+                time: 'Just now'
+            });
+
+            localStorage.setItem('rdr2_gang_applicants', JSON.stringify(applicants));
+            renderApplicants();
+            event.target.reset();
+            showToast(`Enlistment logged for ${gamertag}!`);
+        }
+
+        // Customize Gang Modal Handlers
+        function openCustomizeModal() {
+            document.getElementById('edit-gang-name').value = gangInfo.name;
+            document.getElementById('edit-leader-gt').value = gangInfo.leader;
+            document.getElementById('edit-club-tag').value = gangInfo.clubTag;
+            document.getElementById('edit-motto').value = gangInfo.motto;
+            const modal = document.getElementById('customize-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeCustomizeModal() {
+            const modal = document.getElementById('customize-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function saveGangSettings(event) {
+            event.preventDefault();
+            const oldLeader = gangInfo.leader;
+            gangInfo.name = document.getElementById('edit-gang-name').value.trim() || DEFAULT_GANG.name;
+            gangInfo.leader = document.getElementById('edit-leader-gt').value.trim() || DEFAULT_GANG.leader;
+            gangInfo.clubTag = document.getElementById('edit-club-tag').value.trim() || DEFAULT_GANG.clubTag;
+            gangInfo.motto = document.getElementById('edit-motto').value.trim() || DEFAULT_GANG.motto;
+
+            // Keep leader card in roster synced if updated
+            const leaderEntry = rosterMembers.find(m => m.id === 1 || m.gamertag === oldLeader);
+            if (leaderEntry) {
+                leaderEntry.gamertag = gangInfo.leader;
+                localStorage.setItem('rdr2_gang_roster', JSON.stringify(rosterMembers));
+            }
+
+            localStorage.setItem('rdr2_gang_info', JSON.stringify(gangInfo));
+            updateGangUI();
+            renderRoster();
+            closeCustomizeModal();
+            showToast('Gang charter updated!');
+        }
+
+        // Subtle Falling Snow Particle Animation in Hero
+        function initSnowCanvas() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                const parent = canvas.parentElement;
+                if (!parent) return;
+                canvas.width = parent.clientWidth;
+                canvas.height = parent.clientHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(75, Math.floor(canvas.width / 16));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2 + 0.8,
+                        speedY: Math.random() * 0.65 + 0.25,
+                        speedX: (Math.random() - 0.5) * 0.35,
+                        opacity: Math.random() * 0.55 + 0.2
+                    });
+                }
+            }
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(245, 232, 205, ${p.opacity})`;
+                    ctx.fill();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y > canvas.height) {
+                        p.y = -5;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.x < 0) p.x = canvas.width;
+                }
+                requestAnimationFrame(animateSnow);
+            }
+
+            resizeCanvas();
+            createParticles();
+            animateSnow();
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                createParticles();
+            });
+        }
+
+        // Initialize Everything on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateGangUI();
+            renderRoster();
+            renderSchedule();
+            renderApplicants();
+            initSnowCanvas();
+        });
+    </script>
+</body>
+</html>
